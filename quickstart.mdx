@@ -1,0 +1,143 @@
+---
+title: Quickstart Guide
+description: A step-by-step guide to get started with Kelsoe Documentation, from account creation to publishing your first document.
+---
+
+## Get Started in Minutes
+
+Kelsoe Documentation helps you build professional documentation sites quickly. Follow these steps to sign up, create your first project, and publish a document. You complete setup in under 10 minutes.
+
+<Callout kind="tip">
+  You need a GitHub account for version control integration and a modern browser for the editor.
+</Callout>
+
+## Sign Up and Initial Setup
+
+Begin by creating your account and configuring basics.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit `https://kelsoe-docs.com` and click **Sign Up**.
+
+    Fill in your email, password, and GitHub username. Verify your email via the confirmation link sent to your inbox.
+  </Step>
+
+  <Step title="Connect GitHub" icon="github">
+    In the dashboard, authorize Kelsoe Documentation to access your GitHub repositories.
+
+    Grant permissions for read/write access to manage your documentation repos.
+  </Step>
+
+  <Step title="Generate API Key" icon="key">
+    Navigate to **Account Settings > API Keys**.
+
+    Click **Generate New Key** and copy the value (e.g., `kdoc_abc123xyz`). Store it securely—you use it for CLI commands.
+  </Step>
+</Steps>
+
+## Create Your First Project
+
+Set up a new documentation site with a template.
+
+<Tabs>
+  <Tab title="Dashboard" icon="layout">
+    From the dashboard, select **New Project**.
+
+    Choose **Blank Site** or **Blog Template**. Enter project name like `my-product-docs` and select a GitHub repo.
+  </Tab>
+
+  <Tab title="CLI" icon="terminal">
+    Install the CLI first:
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install -g @kelsoe/docs-cli
+```
+```bash
+yarn global add @kelsoe/docs-cli
+```
+    </CodeGroup>
+
+    Run:
+
+````bash
+kdocs create my-product-docs --template=starter --api-key=kdoc_abc123xyz
+````
+
+    This scaffolds the project locally and pushes to GitHub.
+  </Tab>
+</Tabs>
+
+## Edit and Preview Your Docs
+
+Make changes and see live previews.
+
+<Steps>
+  <Step title="Open Editor" icon="edit-3">
+    In your project dashboard or locally, open `pages/index.mdx`.
+
+    The editor supports live preview—changes appear instantly.
+  </Step>
+
+  <Step title="Add Content" icon="file-text">
+    Replace the default content with your own. Use MDX syntax for components.
+
+    ```mdx
+    ## Welcome to My Docs
+
+    This site documents your software solution.
+
+    <Callout kind="info">
+      Start editing here!
+    </Callout>
+    ```
+
+    Save to trigger auto-build.
+  </Step>
+
+  <Step title="Preview Locally" icon="eye">
+    Run the dev server:
+
+    ```bash
+    npm run dev
+    # or
+    yarn dev
+    ```
+
+    Visit `http://localhost:3000` to preview.
+  </Step>
+
+  <Step title="Publish" icon="upload-cloud">
+    Commit changes via Git or click **Publish** in the dashboard.
+
+    Your site deploys to a URL like `https://my-product-docs.kelsoe-docs.com`.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Congratulations! You published your first document. Share the live URL with your team.
+</Callout>
+
+## Next Steps
+
+Explore more features to enhance your site.
+
+<Columns cols={3}>
+  <Card title="Custom Domains" icon="globe" href="/docs/domains">
+    Connect your domain in minutes.
+  </Card>
+
+  <Card title="Advanced Components" icon="puzzle" href="/docs/components">
+    Add interactive elements like tabs and steps.
+  </Card>
+
+  <Card title="SEO Optimization" icon="search" href="/docs/seo">
+    Improve discoverability with meta tags.
+  </Card>
+</Columns>
+
+<Expandable title="Common Issues?" default-open="false">
+  - **Build fails?** Check GitHub Actions logs.
+  - **Preview not updating?** Clear cache with `npm run clean`.
+  - **API key error?** Regenerate in settings.
+</Expandable>

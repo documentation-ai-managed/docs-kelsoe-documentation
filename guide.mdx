@@ -1,0 +1,136 @@
+---
+title: Building Custom Documentation
+description: Learn how to structure and customize documentation workflows to support your custom software development needs.
+---
+
+## Overview
+
+Build effective documentation for your custom software projects with Kelsoe Documentation. Structure your content to guide users from basics to advanced features. Customize workflows to match your team's needs, incorporating hierarchies, code examples, and collaboration tools.
+
+<Columns cols={3}>
+  <Card title="Organize Hierarchies" icon="layers" href="#">
+    Create clear content structures.
+  </Card>
+  <Card title="Add Code Examples" icon="code" href="#">
+    Embed realistic snippets.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#">
+    Work together seamlessly.
+  </Card>
+</Columns>
+
+## Organizing Content Hierarchies
+
+Organize your documentation into logical hierarchies. Start with high-level overviews under H2 headings, then drill down with H3 and H4 subsections. Use frontmatter for page metadata and navigation.
+
+<Steps>
+  <Step title="Plan Your Structure" icon="layout">
+    Outline main sections like "Getting Started", "API Reference", and "Guides".
+
+    Use a table to map topics:
+
+    | Section       | Purpose                  | Components          |
+    |---------------|--------------------------|---------------------|
+    | Overview      | High-level summary       | Cards, Columns      |
+    | Guides        | Step-by-step instructions| Steps, Tabs         |
+    | Reference     | Detailed specs           | ParamField, Tables  |
+  </Step>
+  <Step title="Implement Navigation" icon="menu">
+    Add `<Card>` components in `<Columns>` for quick links between pages.
+  </Step>
+  <Step title="Maintain Hierarchy" icon="check-circle">
+    Always start content with H2 headings. Follow with H3 for subsections.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Avoid skipping heading levels. Maintain H2 → H3 → H4 for accessibility.
+</Callout>
+
+## Incorporating Code Snippets and Examples
+
+Embed code snippets to illustrate concepts. Use `<CodeGroup>` for multi-language support and standard code blocks for single examples.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch user data from API
+  async function getUser(id) {
+    const response = await fetch(`/api/users/${id}`, {
+      headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+    });
+    return response.json();
+  }
+  ```
+  ```python
+  # Fetch user data from API
+  import requests
+
+  def get_user(id, api_key):
+      response = requests.get(
+          f'/api/users/{id}',
+          headers={'Authorization': f'Bearer {api_key}'}
+      )
+      return response.json()
+  ```
+</CodeGroup>
+
+For syntax highlighting, add `highlight="1-2"` or `focus="3"` to code blocks.
+
+## Collaborating with Team Members
+
+Collaborate efficiently using version control and review tools. Set up workflows for pull requests and documentation previews.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Create a repository for your docs.
+
+    <Steps>
+      <Step title="Branch and Edit">
+        Work on feature branches: `git checkout -b docs/update-guide`
+      </Step>
+      <Step title="Review Changes">
+        Use pull requests with MDX previews.
+      </Step>
+      <Step title="Merge">
+        Approve and merge after team review.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="GitLab" icon="git-branch">
+    Leverage merge requests.
+
+    ```bash
+    git push origin feature/docs-hierarchy
+    # Open merge request in GitLab UI
+    ```
+  </Tab>
+</Tabs>
+
+<ExpandableGroup>
+  <Expandable title="Advanced Collaboration Tips" default-open="false">
+    Integrate CI/CD for auto-building docs. Use labels like `docs` and `review` on issues.
+
+    ```yaml
+    # .github/workflows/docs.yml
+    name: Build Docs
+    on: [push, pull_request]
+    jobs:
+      build:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - run: npm ci
+          - run: npm run build:docs
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+Customize further by adding images, videos, or Mermaid diagrams for complex flows.
+
+```mermaid
+graph TD
+    A[Plan Hierarchy] --> B[Add Code Snippets]
+    B --> C[Collaborate]
+    C --> D[Deploy Docs]
+    D --> A
+```

@@ -1,0 +1,136 @@
+---
+title: Configuration Options
+description: Explore the various configuration settings available in Kelsoe Documentation to tailor the platform to your specific requirements.
+---
+
+## Overview
+
+Customize Kelsoe Documentation to match your brand and workflows. You configure settings through a central `kelsoe.config.json` file in your project root. This file controls theme colors, version control hooks, and export behaviors.
+
+<Callout kind="tip">
+  Place `kelsoe.config.json` at your repository root. Restart the development server after changes to apply them.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Theme Customization" icon="palette" href="#theme-customization">
+    Adjust colors and fonts to match your brand.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Integrate with GitHub or GitLab for seamless updates.
+  </Card>
+  <Card title="Export Settings" icon="upload-cloud" href="#export-deployment">
+    Configure builds for static hosting or CI/CD.
+  </Card>
+</Columns>
+
+## Theme and Branding Customization
+
+Tailor the visual identity using simple JSON properties. Set your primary brand color and typography to create a cohesive look.
+
+<Steps>
+  <Step title="Create Config File" icon="file">
+    Add `kelsoe.config.json` to your project root.
+  </Step>
+  <Step title="Define Theme" icon="palette">
+    Specify colors and fonts as shown below.
+  </Step>
+  <Step title="Preview Changes" icon="eye">
+    Run `npm run dev` and inspect the updated styles.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "primaryColor": "#a4ac9d",
+    "fontFamily": "Inter, sans-serif",
+    "logoPath": "/assets/logo.svg"
+  }
+}
+```
+
+```yaml
+theme:
+  primaryColor: "#a4ac9d"
+  fontFamily: "Inter, sans-serif"
+  logoPath: "/assets/logo.svg"
+```
+</CodeGroup>
+
+## Version Control Integration
+
+Connect Kelsoe Documentation to your Git provider. Enable automatic deployments on push and changelog generation from commit messages.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Set up GitHub Actions for builds.
+
+    ```yaml
+    name: Deploy Docs
+    on: [push]
+    jobs:
+      build:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - run: npm ci
+          - run: npm run build
+          - uses: actions/upload-pages-artifact@v3
+    ```
+  </Tab>
+  <Tab title="GitLab" icon="git-branch">
+    Configure `.gitlab-ci.yml` for CI/CD.
+
+    ```yaml
+    deploy:
+      stage: deploy
+      script:
+        - npm ci
+        - npm run build
+      artifacts:
+        paths:
+          - dist/
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Git Hooks" default-open="false">
+  Use pre-commit hooks to validate config changes.
+
+  ```bash
+  # .git/hooks/pre-commit
+  npm run lint-config
+  ```
+</Expandable>
+
+## Export and Deployment Settings
+
+Control how you export your documentation site. Choose formats and destinations for hosting.
+
+| Option          | Type    | Default     | Description                          |
+|-----------------|---------|-------------|--------------------------------------|
+| `export.format` | string  | `"static"`  | `"static"` or `"pdf"`                |
+| `deploy.host`   | string  | `""`        | Hosting provider like `"netlify"`    |
+| `build.output`  | string  | `"dist"`    | Output directory                     |
+| `minify.css`    | boolean | `true`      | Enable CSS minification              |
+
+<Callout kind="info">
+  For production deploys, set `export.format` to `"static"` and use `npm run export`.
+</Callout>
+
+Configure deployment in your `kelsoe.config.json`:
+
+```json
+{
+  "export": {
+    "format": "static",
+    "deploy": {
+      "host": "netlify",
+      "command": "netlify deploy --prod"
+    }
+  }
+}
+```
+
+These settings ensure your documentation deploys reliably across environments. Test exports locally with `npm run preview`.

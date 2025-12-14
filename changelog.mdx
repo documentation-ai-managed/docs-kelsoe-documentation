@@ -1,0 +1,152 @@
+---
+title: Changelog
+description: Track the evolution of Kelsoe Documentation with detailed release notes and updates.
+---
+
+## Recent Changes
+
+Kelsoe Documentation evolves rapidly to deliver better tools for building custom software solutions. You access the latest features through automatic updates in your deployment. Review changes below to understand improvements and plan migrations.
+
+<Columns cols={3}>
+  <Card title="Quick Upgrade" icon="rocket" href="/docs/upgrading">
+    Follow simple steps to update to the newest version.
+  </Card>
+  <Card title="Feature Requests" icon="sparkles" href="https://github.com/kelsoe/docs/issues" target="_blank">
+    Suggest new capabilities for future releases.
+  </Card>
+  <Card title="Contribute" icon="github" href="https://github.com/kelsoe/docs" target="_blank">
+    Help shape the documentation platform.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Subscribe to the RSS feed at `/changelog.xml` for instant notifications on new releases.
+</Callout>
+
+## Full Changelog
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added `<Tabs>` component support for platform-specific instructions
+- Introduced `<Columns>` layouts for responsive feature grids
+- Enabled custom brand colors via `theme.config.js` with `#a4ac9d` as default
+
+## Improvements
+
+- Enhanced MDX parsing speed by 40% for large documentation sites
+- Improved accessibility with better ARIA labels on interactive components
+
+## Bug Fixes
+
+- Fixed nested code block rendering issues with 4-backtick fences
+- Resolved special character escaping in prose (`{variable}` now displays correctly)
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched `<Steps>` component for tutorial workflows
+- Added `<CodeGroup>` for multi-language code examples with tab switching
+
+## Improvements
+
+- Optimized image loading with `width` and `height` props to prevent layout shifts
+
+## Bug Fixes
+
+- Corrected `<ParamField>` validation for single location attributes (path, query, header, body)
+- Patched heading hierarchy enforcement (no more skipped levels from H2)
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Initial release of Kelsoe Documentation core engine
+- Full support for `<Callout>`, `<Card>`, and `<Update>` components
+- Integrated Mermaid diagrams as secure code blocks (no JSX wrapper)
+
+## Breaking Changes
+
+- Migrated from H1 headings to frontmatter titles – update your pages to start with H2
+
+## Bug Fixes
+
+- Established parsing rules for zero tolerance on `{}` and `<>` in prose
+
+</Update>
+
+## Upgrading to Latest Version
+
+Follow these steps to upgrade your Kelsoe Documentation site safely.
+
+<Steps>
+  <Step title="Backup Site" icon="database">
+    Create a full backup of your repository.
+
+    ```bash
+    git clone your-repo.git backup-docs
+    ```
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+    Install the latest version.
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install kelsoe-docs@latest
+    ````
+    ````bash
+    yarn add kelsoe-docs@latest
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Update your `theme.config.js`:
+
+    ````javascript
+    export default {
+      brandColor: '#a4ac9d',
+      components: {
+        tabs: true,
+        steps: true
+      }
+    };
+    ````
+  </Step>
+  <Step title="Deploy" icon="upload-cloud">
+    Push changes and redeploy.
+
+    ```bash
+    git push origin main
+    npm run deploy
+    ```
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Common Issues" icon="alert-triangle">
+    If you encounter parsing errors, verify no raw `{variable}` appears in text without backticks.
+  </Tab>
+  <Tab title="Advanced Migration" icon="code">
+    <Expandable title="Config Changes" default-open="true">
+      Review deprecated props like `kind={info}` – use `kind="info"`.
+
+      ```javascript
+      // Old
+      <Callout kind={info} />
+
+      // New
+      <Callout kind="info" />
+      ```
+    </Expandable>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Test changes locally with `npm run dev` before production deployment.
+</Callout>

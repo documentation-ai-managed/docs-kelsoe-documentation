@@ -1,0 +1,106 @@
+---
+title: Introduction to Kelsoe Documentation
+description: Kelsoe Documentation is a platform designed for building and managing documentation for custom software solutions, enabling teams to create comprehensive, customizable guides efficiently.
+---
+
+## Overview
+
+Kelsoe Documentation empowers you to build dynamic, interactive documentation sites for your custom software projects. You create rich guides with MDX components, ensuring your teams access up-to-date information quickly. Tailored for developers and product teams, it supports everything from API references to user tutorials.
+
+<Columns cols={3}>
+  <Card title="Interactive Components" icon="components" href="/docs/components">
+    Use pre-built components like Steps and Tabs to make guides engaging.
+  </Card>
+  <Card title="Customizable Themes" icon="palette" href="/docs/themes">
+    Apply your brand colors, such as `#a4ac9d`, for a consistent look.
+  </Card>
+  <Card title="Multi-Language Support" icon="globe" href="/docs/localization">
+    Serve documentation in multiple languages seamlessly.
+  </Card>
+</Columns>
+
+## Core Benefits
+
+You gain speed and flexibility with Kelsoe Documentation. Teams reduce documentation time by 50% using reusable components and automated deployments. It integrates with your Git workflow, syncing changes instantly.
+
+<Callout kind="tip">
+  Start small: Begin with a single MDX file and scale to full sites.
+</Callout>
+
+<Tabs>
+  <Tab title="Developers" icon="code">
+    Embed live code examples and API playgrounds directly in docs.
+  </Tab>
+  <Tab title="Product Managers" icon="users">
+    Create user-facing guides with videos, diagrams, and searchable content.
+  </Tab>
+  <Tab title="Support Teams" icon="headphones">
+    Build troubleshooting flows with expandable FAQs and step-by-step resolutions.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get your documentation site running in minutes. Follow these steps to set up Kelsoe Documentation for your project.
+
+<Steps>
+  <Step title="Install Dependencies" icon="download">
+    Use your preferred package manager.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install kelsoe-docs
+```
+```bash
+yarn add kelsoe-docs
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Initialize Project" icon="settings">
+    Create your first MDX file.
+
+````jsx
+// docs/introduction.mdx
+---
+title: Your Docs
+description: Custom software guides
+---
+
+## Welcome
+Start building.
+````
+  </Step>
+  <Step title="Deploy" icon="rocket">
+    Push to your hosting platform.
+
+    ```bash
+    npm run build
+    npm run deploy
+    ```
+  </Step>
+</Steps>
+
+## Target Audience and Use Cases
+
+Kelsoe Documentation suits software teams building custom solutions, such as SaaS platforms, enterprise tools, and internal apps. You target developers needing API docs, PMs creating onboarding guides, and support for troubleshooting.
+
+<ExpandableGroup>
+  <Expandable title="Enterprise Use Case" default-open="true">
+    Large teams use it for compliance-heavy docs with versioned releases and role-based access.
+  </Expandable>
+  <Expandable title="Startup Use Case">
+    Rapid iteration with Git-based previews and one-click deploys.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[Your Team] --> B[Write MDX]
+    B --> C[Build Site]
+    C --> D[Deploy Guides]
+    D --> E[Users Access Docs]
+```
+
+<Callout kind="success">
+  Ready to build? Check the components reference next for advanced layouts.
+</Callout>
